@@ -6,6 +6,14 @@
 - `Chrome Extensions/`: browser extensions, including the AMT Core extension and its test runner.
 - `python/`: Python/Scrapy-based domain-scoped website crawling with configurable crawl limits.
 
+## Data
+
+The `AMT_Batch` database produced by the approximately 3-minute MTurk marketplace scraper is archived on Zenodo:
+
+https://zenodo.org/records/24579923
+
+The dataset covers November 2013 through January 2019 and includes fine-grained historical HIT-availability observations together with supporting task and requester metadata.
+
 ## Testing
 
 The AMT Core test runner uses jsdom with browser APIs stubbed and network access disabled. It has three checks: the worker homepage calls `amt_home_show_tasks`; a blank localhost HIT page calls `MT__RUN()` and leaves the body empty; and every file under `HITs/` is loaded into `document.body.innerHTML` and checked for `MT__RUN()` return values and exceptions. Exception output includes source locations when available.
