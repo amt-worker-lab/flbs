@@ -17,30 +17,6 @@
 /*M!100616 SET @OLD_NOTE_VERBOSITY=@@NOTE_VERBOSITY, NOTE_VERBOSITY=0 */;
 
 --
--- Table structure for table `comments`
---
-
-DROP TABLE IF EXISTS `comments`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
-CREATE TABLE `comments` (
-  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
-  `comment` text NOT NULL,
-  `fk_user_name` varchar(10) NOT NULL,
-  `fk_id_jobs_history_index` int(11) unsigned DEFAULT NULL,
-  `fk_requester_id` varchar(45) DEFAULT NULL,
-  `last_modified` int(11) unsigned NOT NULL,
-  PRIMARY KEY (`id`),
-  KEY `fk_comments_1_idx` (`fk_user_name`),
-  KEY `fk_comments_2_idx` (`fk_id_jobs_history_index`),
-  KEY `fk_comments_3_idx` (`fk_requester_id`),
-  CONSTRAINT `fk_comments_1` FOREIGN KEY (`fk_user_name`) REFERENCES `users` (`user_name`) ON DELETE NO ACTION ON UPDATE NO ACTION,
-  CONSTRAINT `fk_comments_2` FOREIGN KEY (`fk_id_jobs_history_index`) REFERENCES `jobs_history_index` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION,
-  CONSTRAINT `fk_comments_3` FOREIGN KEY (`fk_requester_id`) REFERENCES `requester_ids` (`requester_id`) ON DELETE NO ACTION ON UPDATE NO ACTION
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_uca1400_ai_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-
---
 -- Table structure for table `history`
 --
 
@@ -57,26 +33,6 @@ CREATE TABLE `history` (
   KEY `fk_history_1_idx` (`id_jobs_history_index`),
   CONSTRAINT `fk_history_1` FOREIGN KEY (`id_jobs_history_index`) REFERENCES `jobs_history_index` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION
 ) ENGINE=InnoDB AUTO_INCREMENT=184839251 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_uca1400_ai_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Table structure for table `history_new`
---
-
-DROP TABLE IF EXISTS `history_new`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
-CREATE TABLE `history_new` (
-  `id` int(11) unsigned NOT NULL AUTO_INCREMENT,
-  `id_jobs_history_index` int(11) unsigned NOT NULL,
-  `date_run_time` int(11) unsigned NOT NULL,
-  `HITs_available` int(11) unsigned NOT NULL,
-  `date_dmy` varchar(10) DEFAULT NULL,
-  PRIMARY KEY (`id`),
-  KEY `fk_history_1_idx` (`id_jobs_history_index`),
-  KEY `index3` (`date_run_time`),
-  KEY `index4` (`HITs_available`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_uca1400_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -191,44 +147,6 @@ CREATE TABLE `requester_ids` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `requester_id_UNIQUE` (`requester_id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=298235 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_uca1400_ai_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Table structure for table `users`
---
-
-DROP TABLE IF EXISTS `users`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
-CREATE TABLE `users` (
-  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
-  `user_name` varchar(10) NOT NULL,
-  PRIMARY KEY (`id`),
-  UNIQUE KEY `user_name_UNIQUE` (`user_name`)
-) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_uca1400_ai_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Table structure for table `votes`
---
-
-DROP TABLE IF EXISTS `votes`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
-CREATE TABLE `votes` (
-  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
-  `vote` smallint(6) NOT NULL,
-  `fk_user_name` varchar(10) NOT NULL,
-  `fk_id_jobs_history_index` int(11) unsigned DEFAULT NULL,
-  `fk_requester_id` varchar(45) DEFAULT NULL,
-  PRIMARY KEY (`id`),
-  KEY `fk_votes_1_idx` (`fk_user_name`),
-  KEY `fk_votes_2_idx` (`fk_id_jobs_history_index`),
-  KEY `fk_votes_3_idx` (`fk_requester_id`),
-  CONSTRAINT `fk_votes_1` FOREIGN KEY (`fk_user_name`) REFERENCES `users` (`user_name`) ON DELETE NO ACTION ON UPDATE NO ACTION,
-  CONSTRAINT `fk_votes_2` FOREIGN KEY (`fk_id_jobs_history_index`) REFERENCES `jobs_history_index` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION,
-  CONSTRAINT `fk_votes_3` FOREIGN KEY (`fk_requester_id`) REFERENCES `requester_ids` (`requester_id`) ON DELETE NO ACTION ON UPDATE NO ACTION
-) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_uca1400_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
 
