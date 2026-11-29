@@ -7,6 +7,14 @@
 - `python/`: Python/Scrapy-based domain-scoped website crawling with configurable crawl limits.
 - `mobile/`: FLBS mobile application source.
 
+## Development History
+
+The historical Git repository used during FLBS operations is preserved separately here:
+
+https://github.com/amt-worker-lab/flbs-repo
+
+It contains the original development history for the browser-extension codebase, including roughly 3,700 automated commits created whenever changes were detected during operation.
+
 ## Data
 
 The `AMT_Batch` database produced by the approximately 3-minute MTurk marketplace scraper is archived on Zenodo:
